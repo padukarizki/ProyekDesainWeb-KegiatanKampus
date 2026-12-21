@@ -1,0 +1,78 @@
+/* Gaya terinspirasi web Apple: bersih, huruf besar, banyak ruang kosong.
+   Jarak: Fibonacci. Ukuran huruf: rasio emas. */
+:root {
+  --s1: 8px; --s2: 13px; --s3: 21px; --s4: 34px; --s5: 55px; --s6: 89px;
+  --h3: 1.272rem; --h2: 2.618rem; --h1: 4.236rem;
+  --teks: #1d1d1f; --abu: #6e6e73; --latar-abu: #f5f5f7; --biru: #0071e3;
+}
+body { background: #fff; color: var(--teks); font: 1.0625rem/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, sans-serif; }
+h1, h2, h3, h5 { font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+h1 { font-size: var(--h1); margin-bottom: var(--s3); }
+h2 { font-size: var(--h2); text-align: center; margin-bottom: var(--s4); }
+h3 { font-size: var(--h3); margin: var(--s5) 0 var(--s3); }
+mark { background: none; padding: 0; color: var(--biru); }
+
+/* navbar tembus pandang */
+.navbar { background: rgba(251, 251, 253, .8); backdrop-filter: saturate(180%) blur(20px); font-size: .875rem; padding: var(--s1) 0; }
+.navbar .nav-link { padding: var(--s2) !important; color: var(--abu); }
+.navbar .nav-link.active { color: var(--teks); font-weight: 600; }
+
+header, section { scroll-margin-top: var(--s5); }
+section { padding-top: var(--s6); padding-bottom: var(--s6); }
+
+.hero { background: var(--latar-abu); text-align: center; padding: var(--s6) 0 var(--s5); }
+.hero p { max-width: 38em; margin: 0 auto var(--s4); font-size: var(--h3); color: var(--abu); }
+.hero .foto { display: block; max-width: 890px; margin: var(--s5) auto 0; }
+.foto { width: 100%; aspect-ratio: 1.618; object-fit: cover; border-radius: 28px; }
+
+/* galeri: satu foto besar, dua kecil */
+.galeri { display: grid; grid-template-columns: 1.618fr 1fr; gap: var(--s3); }
+.galeri figure { margin: 0; overflow: hidden; }
+.galeri figure:first-child { grid-row: span 2; }
+.galeri figure:first-child .foto { height: calc(100% - var(--s4)); aspect-ratio: auto; }
+.galeri .foto { transition: transform .8s; }
+.galeri figure:hover .foto { transform: scale(1.03); }
+figcaption { padding-top: var(--s1); font-size: .875rem; color: var(--abu); }
+
+.btn { min-height: 44px; border-radius: 980px; padding-left: var(--s3); padding-right: var(--s3); }
+.btn-accent, .btn-accent:hover { background: var(--biru); color: #fff; }
+.btn-accent:hover { filter: brightness(1.1); }
+.form-control, .form-select { min-height: 44px; border-radius: var(--s2); }
+.toolbar { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s4); }
+.toolbar > * { flex: 1 1 200px; }
+
+.kotak { background: var(--latar-abu); border-radius: var(--s3); padding: var(--s4); height: 100%; }
+.kegiatan { animation: muncul .6s both; transition: transform .4s; }
+.kegiatan:hover { transform: scale(1.02); }
+
+/* laporan dibuat gelap supaya menonjol */
+#laporan { background: #000; color: #f5f5f7; border-radius: 28px; padding-left: var(--s4); padding-right: var(--s4); }
+#laporan .kotak { background: #1d1d1f; }
+.angka { font-size: var(--h2); font-weight: 600; }
+.progress { height: var(--s1); margin: var(--s1) 0 var(--s3); background: #333336; }
+.progress-bar { width: 0; background: #2997ff; transition: width 1.2s ease; }
+
+.area-form { background: var(--latar-abu); }
+.wadah-form { background: #fff; max-width: 610px; margin: auto; height: auto; }
+form .form-label { margin-top: var(--s2); }
+form button { margin-top: var(--s4); width: 100%; }
+.goyang { animation: goyang .4s; }
+footer { text-align: center; padding: var(--s4) var(--s3); font-size: .8rem; color: var(--abu); }
+
+.sembunyi { opacity: 0; transform: translateY(34px); }
+.reveal { transition: opacity .9s, transform .9s; }
+@keyframes muncul { from { opacity: 0; transform: translateY(21px); } }
+@keyframes goyang { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+@media (max-width: 768px) {
+  :root { --h1: 2.618rem; --h2: 2.058rem; }
+  section { padding-top: var(--s5); padding-bottom: var(--s5); }
+  .galeri { grid-template-columns: 1fr; }
+  .galeri figure:first-child { grid-row: auto; }
+  .galeri figure:first-child .foto { height: auto; aspect-ratio: 1.618; }
+  #laporan { border-radius: 0; padding-left: var(--s3); padding-right: var(--s3); }
+  .kotak { padding: var(--s3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
