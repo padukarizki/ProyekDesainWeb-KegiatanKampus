@@ -76,3 +76,4 @@ footer { text-align: center; padding: var(--s4) var(--s3); font-size: .8rem; col
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
