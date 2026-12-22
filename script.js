@@ -232,3 +232,4 @@ document.querySelectorAll('main > section').forEach((s) => {
   s.classList.add('reveal', 'sembunyi');
   pengamat.observe(s);
 });
+
