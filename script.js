@@ -228,6 +228,7 @@ const pengamat = new IntersectionObserver((daftar) => {
   });
 }, { rootMargin: '0px 0px -55px 0px' });
 
+
 document.querySelectorAll('main > section').forEach((s) => {
   s.classList.add('reveal', 'sembunyi');
   pengamat.observe(s);
