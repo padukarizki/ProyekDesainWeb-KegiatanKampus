@@ -64,7 +64,6 @@ footer { text-align: center; padding: var(--s4) var(--s3); font-size: .8rem; col
 @keyframes muncul { from { opacity: 0; transform: translateY(21px); } }
 @keyframes goyang { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
 
-
 @media (max-width: 768px) {
   :root { --h1: 2.618rem; --h2: 2.058rem; }
   section { padding-top: var(--s5); padding-bottom: var(--s5); }
